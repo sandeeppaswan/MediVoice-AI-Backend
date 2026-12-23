@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+     <meta name = "viewport" content="width=device-width,initial-scale=1.0">
+    <title>MediVoice AI | Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="dashboard">
+  <!- Sidebar ->
+    <aside class="sidebar" id="sidebar">
+        <h2 class="logo">MediVoice <span>AI</span></h2>
+
+        <nav>
+            <a href="#overview" class="nav-link active">Dashboard</a>
+            <a href="#doctors" class="nav-link">Doctors</a>
+            <a href="#booking" class="nav-link">Book Appointment</a>
+            <a href="#appointments" class="nav-link">Appointments</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Doctor Appointments System</p>
+            <small>Powered by AI</small>
+            <p class="company-name">© 2026 MediVoice AI</p>
+        </div>
+    </aside>
+    <!-Main Content->
+    <main class="main-content">
+        <!Header->
+        <header class="topbar">
+
+            <div class="header-left">
+                <button type="button" id="menuToggle"
+                        class="menu-toggle" aria-label="Toggle navigation"
+                        aria-expanded="false">
+                    ☰
+                </button>
+
+                <div>
+                    <h2 class="logo">MediVoice <span>AI</span></h2>
+                    <p>Welcome to MediVoice AI</p>
+                </div>
+            </div>
+
+            <div class="admin-profile">
+                <span>Admin</span>
+            </div>
+
+        </header>
+
+        <!Overview>
+        <section id="overview">
+            <h2 class="section-title">Overview</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                <p>Total Doctors</p>
+                <h2 id="totalDoctors">o</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Appointments</p>
+                <h2 id="totalAppointments">o</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Booked Appointments</p>
+                <h2 id="bookedAppointments">o</h2>
+            </div>
+            </div>
+
+
+            <!-- AI Voice Assistant -->
+<!--            <div class="panel voice-panel">-->
+<!--                <h2>AI Voice Assistant</h2>-->
+<!--                <p>Control your MediVoice AI voice assistant.</p>-->
+
+<!--                <div class="voice-status">-->
+<!--                    <span id="voiceStatusIndicator" class="status-dot"></span>-->
+<!--                    <span id="voiceStatusText">Checking status...</span>-->
+<!--                </div>-->
+
+<!--                <div class="voice-controls">-->
+<!--                    <button type="button" id="startVoiceBtn">-->
+<!--                        Start Voice Assistant-->
+<!--                    </button>-->
+
+<!--                    <button type="button" id="stopVoiceBtn" disabled>-->
+<!--                        Stop Voice Assistant-->
+<!--                    </button>-->
+<!--                </div>-->
+
+<!--                <p id="voiceMessage"></p>-->
+<!--            </div>-->
+
+
+        </section>
+
+        <!-Doctors->
+        <section id="doctors" class="content-section">
+            <h2 class="section-title">Our Doctors</h2>
+            <div id="doctorList" class="doctor-grid">
+                <p>Loading doctors</p>
+            </div>
+        </section>
+
+        <!-- Booking and Voice Assistant Layout -->
+        <div class="booking-voice-layout">
+
+            <!-- Left Column -->
+            <div class="booking-history-column">
+
+                <!-- Booking -->
+                <section id="booking" class="content-section">
+                    <h2 class="section-title">Book Appointment</h2>
+
+                    <div class="panel">
+                        <form id="bookingForm">
+                            <label for="doctorId">Select Doctor</label>
+                            <select id="doctorId" required>
+                                <option value="">Choose a doctor</option>
+                            </select>
+
+                            <label for="appointmentDate">Appointment Date</label>
+                            <input type="date" id="appointmentDate" required>
+
+                            <button type="button" id="checkSlotsBtn">
+                                Check Available Slots
+                            </button>
+
+                            <label for="appointmentTime">Available Time Slots</label>
+                            <select id="appointmentTime" required>
+                                <option value="">Choose a time slot</option>
+                            </select>
+
+                            <label for="patientName">Patient Name</label>
+                            <input type="text" id="patientName"
+                                   placeholder="Enter patient name" required>
+
+                            <label for="phoneNumber">Phone Number</label>
+                            <input type="tel" id="phoneNumber"
+                                   placeholder="Enter phone number" required>
+
+                            <label class="confirmation">
+                                <input type="checkbox" id="phoneNumberConfirmed" required>
+                                I confirm this phone number belongs to the patient.
+                            </label>
+
+                            <button type="submit">Book Appointment</button>
+                        </form>
+
+                        <p id="bookingMessage"></p>
+                    </div>
+                </section>
+
+                <!-- Appointment History -->
+                <section id="appointments" class="content-section">
+                    <h2 class="section-title">Appointment History</h2>
+
+                    <div class="panel">
+                        <form id="historyForm">
+                            <label for="historyPhone">Patient Phone Number</label>
+                            <input type="tel" id="historyPhone"
+                                   placeholder="Enter phone number" required>
+
+                            <button type="submit">Find Appointments</button>
+                        </form>
+
+                        <div id="appointmentList">
+                            <p>Search by phone number to view appointments.</p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Right Column: AI Voice Assistant -->
+            <aside class="panel voice-panel">
+
+                <!-- AI Header -->
+                <div class="ai-header">
+                    <div class="ai-avatar">✦</div>
+
+                    <div class="ai-heading">
+                        <h2>MediVoice AI</h2>
+                        <p>● Your Smart Healthcare Assistant</p>
+                    </div>
+
+                    <span class="ai-online">ONLINE</span>
+                </div>
+
+                <!-- AI Welcome -->
+                <div class="ai-welcome">
+                    <div class="ai-wave">〰</div>
+                    <h3>How can I help you today?</h3>
+                    <p>I'm here to make your healthcare experience easier.</p>
+                </div>
+
+                <!-- Decorative Suggestions -->
+                <div class="ai-suggestions">
+                    <span>Book Appointment</span>
+                    <span>Find Doctors</span>
+                    <span>Manage Appointments</span>
+                </div>
+
+                <!-- Visual Message Input Only -->
+                <div class="ai-message-box">
+                    <input type="text"
+                           placeholder="Write a message..."
+                           aria-label="Decorative message input">
+
+                    <span class="ai-mic-icon">🎙</span>
+                    <span class="ai-send-icon">➤</span>
+                </div>
+
+                <!-- Existing Voice Status -->
+                <div class="voice-status">
+                    <span id="voiceStatusIndicator" class="status-dot"></span>
+                    <span id="voiceStatusText">Checking status...</span>
+                </div>
+
+                <!-- Existing Functional Voice Controls -->
+                <div class="voice-controls">
+
+                    <button type="button" id="startVoiceBtn">
+                        🎙 Start Voice Assistant
+                    </button>
+
+                    <button type="button" id="stopVoiceBtn" disabled>
+                        ■ Stop Voice Assistant
+                    </button>
+
+                </div>
+
+                <p id="voiceMessage"></p>
+
+            </aside>
+
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
